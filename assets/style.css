@@ -212,3 +212,5 @@ h4.small { font: 500 13px var(--sans); letter-spacing: .14em; text-transform: up
 
 /* self-hosted video */
 .player { display: block; width: 100%; aspect-ratio: 16/9; background: var(--bg-2); border-radius: 4px; }
+.feature .frame.still, .stills .frame { aspect-ratio: 16/9; border-radius: 3px; }
+.stills { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
