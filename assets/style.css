@@ -223,3 +223,6 @@ h4.small { font: 500 13px var(--sans); letter-spacing: .14em; text-transform: up
   .hero-text { justify-content: center; padding-top: 110px; padding-bottom: 60px; }
   .hero-text img.mark { width: clamp(110px, 11vw, 170px); margin-bottom: 32px; opacity: .95; }
 }
+
+/* mobile: keep the kid's head in frame */
+@media (max-width: 900px) { .hero-img img { object-position: 50% 22%; } }
