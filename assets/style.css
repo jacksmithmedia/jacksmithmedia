@@ -226,3 +226,14 @@ h4.small { font: 500 13px var(--sans); letter-spacing: .14em; text-transform: up
 
 /* mobile: keep the kid's head in frame */
 @media (max-width: 900px) { .hero-img img { object-position: 50% 22%; } }
+
+/* mobile: cover photo fades slowly into the page below */
+@media (max-width: 900px) {
+  .hero-img { background: transparent; }
+  .hero-img img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgba(0,0,0,.55) 75%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgba(0,0,0,.55) 75%, transparent 100%);
+  }
+  .hero-img::after { display: none; }
+  .hero-text { padding-top: 8px; }
+}
