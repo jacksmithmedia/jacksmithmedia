@@ -217,3 +217,9 @@ h4.small { font: 500 13px var(--sans); letter-spacing: .14em; text-transform: up
 
 /* mobile: photo scrolls normally so text never slides over it */
 @media (max-width: 900px) { .about .frame { position: static; top: auto; } }
+
+/* hero: fill the left side on wide screens — big logo, text centered */
+@media (min-width: 901px) {
+  .hero-text { justify-content: center; padding-top: 110px; padding-bottom: 60px; }
+  .hero-text img.mark { width: clamp(110px, 11vw, 170px); margin-bottom: 32px; opacity: .95; }
+}
