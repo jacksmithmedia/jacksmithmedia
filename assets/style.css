@@ -14,7 +14,8 @@
   --pad: clamp(20px, 5vw, 80px);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--bg); -webkit-text-size-adjust: 100%; }
+section, [id] { scroll-margin-top: 72px; }
 body { background: var(--bg); color: var(--text); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
@@ -33,10 +34,14 @@ body::after {
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 18px var(--pad);
-  transition: background .4s, padding .4s;
+  padding: calc(18px + env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right)) 18px max(var(--pad), env(safe-area-inset-left));
+  background-color: rgba(21,17,13,0);
+  transition: background-color .35s ease, box-shadow .35s ease, padding .35s ease, transform .35s ease;
 }
-.nav.scrolled { background: rgba(21,17,13,.88); backdrop-filter: blur(10px); padding-top: 12px; padding-bottom: 12px; }
+/* solid (not see-through) once you scroll, so it reaches the top edge with no gap */
+.nav.scrolled { background-color: var(--bg); box-shadow: 0 1px 0 var(--line); padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: 12px; }
+/* tucks away while scrolling down, comes back when scrolling up */
+.nav.tucked { transform: translateY(-100%); box-shadow: none; }
 .brand { display: flex; align-items: center; gap: 14px; font: 400 15px var(--serif); letter-spacing: .02em; }
 .brand img { height: 30px; width: auto; }
 .nav-links { display: flex; align-items: center; gap: 32px; font-size: 14px; }
@@ -154,7 +159,7 @@ h4.small { font: 500 13px var(--sans); letter-spacing: .14em; text-transform: up
 .film-hero { position: relative; height: 86svh; min-height: 480px; display: flex; align-items: flex-end; }
 .film-hero.warm { position: relative; }
 .film-hero > img { position: absolute; inset: 0; }
-.film-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 35%, rgba(21,17,13,.95)); }
+.film-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(21,17,13,.55), transparent 22%, transparent 35%, rgba(21,17,13,.95)); }
 .film-hero .inner { position: relative; z-index: 2; padding: 0 var(--pad) 56px; }
 .film-hero h1 { font: 300 clamp(64px, 12vw, 170px)/.9 var(--serif); }
 .film-hero.plain { height: auto; min-height: 0; padding-top: 180px; background: none; }
@@ -181,8 +186,13 @@ h4.small { font: 500 13px var(--sans); letter-spacing: .14em; text-transform: up
 /* ---------- mobile ---------- */
 @media (max-width: 900px) {
   .nav-toggle { display: block; }
-  .nav-links { position: fixed; inset: 0; background: var(--bg); flex-direction: column; justify-content: center; gap: 28px; font-size: 20px; opacity: 0; pointer-events: none; transition: opacity .25s; }
-  .menu-open .nav-links { opacity: 1; pointer-events: auto; }
+  .nav-toggle { padding: 8px 0 8px 16px; }
+  .nav-links { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; z-index: 1; background: var(--bg); flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; padding: calc(90px + env(safe-area-inset-top)) var(--pad) calc(40px + env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+  .nav-links a { font: 300 40px/1.1 var(--serif); color: var(--text); }
+  .nav-links .cta { font: 500 17px var(--sans); margin-top: 14px; padding: 14px 26px; }
+  .menu-open { overflow: hidden; }
+  .menu-open .nav { transform: none; background-color: var(--bg); box-shadow: none; }
+  .menu-open .nav-links { opacity: 1; visibility: visible; transition: opacity .25s ease; }
   .nav-toggle, .brand { position: relative; z-index: 2; }
   .hero { grid-template-columns: 1fr; }
   .hero-img { order: -1; height: 62svh; min-height: 0; }
@@ -236,4 +246,20 @@ h4.small { font: 500 13px var(--sans); letter-spacing: .14em; text-transform: up
   }
   .hero-img::after { display: none; }
   .hero-text { padding-top: 8px; }
+}
+
+/* a gallery whose photos aren't uploaded yet takes up no space */
+.gallery:not(:has(.g:not(.missing))) { display: none; }
+
+/* film page: watch button under the title */
+.film-hero .btns { margin-top: 26px; }
+
+/* instagram: clean grid of recent photos */
+.ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ig-grid .warm { aspect-ratio: 1; border-radius: 2px; }
+.ig-grid:hover .warm img { transform: scale(1.03); }
+
+/* mobile: section titles and their side links stack instead of squeezing */
+@media (max-width: 900px) {
+  .sec-head { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 32px; }
 }
